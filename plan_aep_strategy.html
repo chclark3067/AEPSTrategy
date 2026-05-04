@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Plan AEP Strategy — Medicare Agent Guide</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; background: #f5f5f3; color: #1a1a1a; min-height: 100vh; padding: 2rem 1rem; }
+  .page { max-width: 780px; margin: 0 auto; }
+  .top-header { text-align: center; margin-bottom: 2rem; }
+  .top-header h1 { font-size: 28px; font-weight: 600; color: #1a1a1a; margin-bottom: 6px; }
+  .top-header p { font-size: 15px; color: #666; }
+  .phase-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .tab-btn { padding: 9px 16px; border-radius: 8px; border: 1px solid #ddd; background: #fff; color: #555; font-size: 13px; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+  .tab-btn:hover { background: #f0f0ee; }
+  .tab-btn.active { background: #185FA5; color: #E6F1FB; border-color: #185FA5; font-weight: 600; }
+  .progress-wrap { background: #e0e0dc; border-radius: 99px; height: 7px; margin-bottom: 6px; overflow: hidden; }
+  .progress-bar { height: 7px; border-radius: 99px; background: #185FA5; transition: width 0.3s; }
+  .progress-label { font-size: 12px; color: #888; text-align: right; margin-bottom: 1.25rem; }
+  .phase { display: none; }
+  .phase.active { display: block; }
+  .phase-header { padding: 1rem 1.25rem; border-radius: 12px; margin-bottom: 1rem; }
+  .phase-header h2 { font-size: 18px; font-weight: 600; margin-bottom: 3px; }
+  .phase-header p { font-size: 13px; opacity: 0.85; }
+  .p1 { background: #E6F1FB; color: #0C447C; }
+  .p2 { background: #EAF3DE; color: #27500A; }
+  .p3 { background: #FAEEDA; color: #633806; }
+  .p4 { background: #FCEBEB; color: #791F1F; }
+  .p5 { background: #E1F5EE; color: #085041; }
+  .section { background: #fff; border: 1px solid #e8e8e4; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+  .section h3 { font-size: 15px; font-weight: 600; color: #1a1a1a; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .icon { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+  .icon-blue { background: #B5D4F4; color: #0C447C; }
+  .icon-green { background: #C0DD97; color: #27500A; }
+  .icon-amber { background: #FAC775; color: #633806; }
+  .icon-red { background: #F7C1C1; color: #791F1F; }
+  .icon-teal { background: #9FE1CB; color: #085041; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 8px; margin-left: auto; }
+  .badge-blue { background: #B5D4F4; color: #0C447C; }
+  .badge-green { background: #C0DD97; color: #27500A; }
+  .badge-amber { background: #FAC775; color: #633806; }
+  .badge-red { background: #F7C1C1; color: #791F1F; }
+  .badge-teal { background: #9FE1CB; color: #085041; }
+  .checklist { list-style: none; }
+  .checklist li { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0ec; font-size: 14px; color: #1a1a1a; line-height: 1.55; }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li input[type=checkbox] { margin-top: 3px; flex-shrink: 0; accent-color: #185FA5; width: 16px; height: 16px; cursor: pointer; }
+  .checklist li.checked span { text-decoration: line-through; color: #aaa; }
+  .tip { background: #f5f8fd; border-left: 3px solid #185FA5; padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 13px; color: #444; margin-top: 10px; line-height: 1.6; }
+  .nav-btns { display: flex; justify-content: space-between; margin-top: 1.5rem; gap: 10px; }
+  .nav-btn { padding: 10px 22px; border-radius: 8px; border: 1px solid #ccc; background: #fff; color: #1a1a1a; font-size: 14px; cursor: pointer; font-family: inherit; transition: background 0.15s; }
+  .nav-btn:hover:not(:disabled) { background: #f0f0ee; }
+  .nav-btn.primary { background: #185FA5; color: #E6F1FB; border-color: #185FA5; }
+  .nav-btn.primary:hover { background: #0C447C; }
+  .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .download-btn { display: block; width: 100%; padding: 12px; margin-top: 1.25rem; background: #185FA5; color: #E6F1FB; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; text-align: center; }
+  .download-btn:hover { background: #0C447C; }
+  .footer { text-align: center; margin-top: 2rem; font-size: 12px; color: #aaa; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .phase-tabs, .nav-btns, .progress-wrap, .progress-label, .download-btn { display: none !important; }
+    .phase { display: block !important; page-break-inside: avoid; }
+    .phase-header { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top-header">
+    <h1>Plan AEP Strategy</h1>
+    <p>A 150-day action guide for Medicare agents — retention, outreach &amp; new enrollment</p>
+  </div>
+
+  <div class="phase-tabs">
+    <button class="tab-btn active" onclick="showPhase(0)">Phase 1 — Days 150–120</button>
+    <button class="tab-btn" onclick="showPhase(1)">Phase 2 — Days 120–90</button>
+    <button class="tab-btn" onclick="showPhase(2)">Phase 3 — Days 90–60</button>
+    <button class="tab-btn" onclick="showPhase(3)">Phase 4 — Days 60–15</button>
+    <button class="tab-btn" onclick="showPhase(4)">Phase 5 — AEP Live</button>
+  </div>
+
+  <div class="progress-wrap"><div class="progress-bar" id="prog" style="width:20%"></div></div>
+  <p class="progress-label" id="prog-label">Phase 1 of 5</p>
+
+  <!-- PHASE 1 -->
+  <div class="phase active" id="phase-0">
+    <div class="phase-header p1">
+      <h2>Phase 1 — Days 150 to 120</h2>
+      <p>Foundation &amp; planning — Get organized before the rush begins</p>
+    </div>
+
+    <div class="section">
+      <h3><span class="icon icon-blue">1</span> Review your book of business <span class="badge badge-blue">Retention</span></h3>
+      <ul class="checklist">
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Pull a complete client list from your CRM or carrier portal</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Flag clients whose plans are being discontinued or have significant premium increases</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Identify clients who have had complaints or service issues in the past year</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Segment clients by plan type (MAPD, PDP, Medigap) to prioritize outreach</span></li>
+      </ul>
+      <div class="tip">Start with your most at-risk clients first — those on discontinued plans need your attention before anyone else does.</div>
+    </div>
+
+    <div class="section">
+      <h3><span class="icon icon-blue">2</span> Certifications &amp; compliance <span class="badge badge-blue">Admin</span></h3>
+      <ul class="checklist">
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Complete AHIP certification for the upcoming plan year</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Complete all carrier-specific certifications for each plan you intend to sell</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Confirm your E&amp;O insurance is current and adequate</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Review CMS marketing guidelines for the new plan year</span></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3><span class="icon icon-blue">3</span> Know the new plans <span class="badge badge-blue">Product</span></h3>
+      <ul class="checklist">
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Attend carrier trainings and webinars for new and updated plans</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Compare key plan changes: premiums, formularies, networks, and benefits</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Identify your top 2–3 plans to recommend for different client profiles</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase" id="phase-1">
+    <div class="phase-header p2">
+      <h2>Phase 2 — Days 120 to 90</h2>
+      <p>Client outreach begins — Proactively contact your existing clients</p>
+    </div>
+
+    <div class="section">
+      <h3><span class="icon icon-green">1</span> Start retention outreach <span class="badge badge-green">Retention</span></h3>
+      <ul class="checklist">
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Send a personalized "AEP is coming" letter or email to all clients</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Call high-priority clients (at-risk, discontinued plans) personally</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Schedule Annual Plan Reviews (APRs) for clients whose plans are changing</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Document all outreach attempts in your CRM for compliance</span></li>
+      </ul>
+      <div class="tip">Clients who hear from you first are far less likely to switch to a competitor during AEP. Aim to contact every client at least once before Oct 15.</div>
+    </div>
+
+    <div class="section">
+      <h3><span class="icon icon-green">2</span> Build your marketing materials <span class="badge badge-green">Marketing</span></h3>
+      <ul class="checklist">
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Update your bio, website, and social profiles with current certifications</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Prepare CMS-compliant mailers and flyers (submit for approval if required)</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Create a schedule for social media posts during AEP</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Set up or update your Google Business Profile</span></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3><span class="icon icon-green">3</span> Request referrals early <span class="badge badge-green">New Clients</span></h3>
+      <ul class="checklist">
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Ask satisfied clients to refer friends, family, or neighbors turning 65</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Contact past prospects who didn't enroll last year — their situation may have changed</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Reach out to T65 (turning 65) leads from your pipeline</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="phase" id="phase-2">
+    <div class="phase-header p3">
+      <h2>Phase 3 — Days 90 to 60</h2>
+      <p>Community presence — Expand your reach and generate new leads</p>
+    </div>
+
+    <div class="section">
+      <h3><span class="icon icon-amber">1</span> Community &amp; event marketing <span class="badge badge-amber">Marketing</span></h3>
+      <ul class="checklist">
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Schedule educational seminars or lunch &amp; learns at senior centers, libraries, or churches</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Partner with local pharmacies, doctors' offices, or senior living facilities for referral arrangements</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Register for local health fairs and community events during AEP</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Host a virtual Q&amp;A webinar for prospects to learn about Medicare options</span></li>
+      </ul>
+      <div class="tip">Educational events position you as a trusted advisor — not a salesperson. Focus on teaching, not pitching.</div>
+    </div>
+
+    <div class="section">
+      <h3><span class="icon icon-amber">2</span> Digital outreach <span class="badge badge-amber">New Clients</span></h3>
+      <ul class="checklist">
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Launch targeted Facebook or Google ads for your local area (CMS-compliant)</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Post weekly Medicare tips on social media to stay top of mind</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Send an email newsletter to your prospect list with an AEP explainer</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Ask clients to leave Google reviews to boost your online credibility</span></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3><span class="icon icon-amber">3</span> Prepare your tools &amp; schedule <span class="badge badge-amber">Admin</span></h3>
+      <ul class="checklist">
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Set up your online appointment booking system (e.g., Calendly)</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Block your calendar for AEP — limit personal commitments Oct 15–Dec 7</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Prepare comparison spreadsheets or quoting tools for common client profiles</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div class="phase" id="phase-3">
+    <div class="phase-header p4">
+      <h2>Phase 4 — Days 60 to 15</h2>
+      <p>Final prep &amp; AEP launch — Last push before Oct 15</p>
+    </div>
+
+    <div class="section">
+      <h3><span class="icon icon-red">1</span> Final retention sweep <span class="badge badge-red">Retention</span></h3>
+      <ul class="checklist">
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Call any client you haven't yet spoken with — no client should go into AEP without hearing from you</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Send a final reminder letter or email: "AEP starts October 15 — let's review your plan"</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Confirm all APR appointments are scheduled and on the calendar</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Identify clients who are unreachable — flag for extra follow-up during AEP</span></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3><span class="icon icon-red">2</span> New enrollment pipeline <span class="badge badge-red">New Clients</span></h3>
+      <ul class="checklist">
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Confirm appointments with all leads and prospects for the first week of AEP</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Pre-qualify new prospects: Medicare Part A &amp; B, county, medications</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Prepare personalized plan comparisons for top prospects</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Follow up with anyone who attended your seminars or webinars</span></li>
+      </ul>
+      <div class="tip">The first week of AEP is the most competitive. Go in with a full calendar and a warm pipeline — don't wait for leads to come to you.</div>
+    </div>
+
+    <div class="section">
+      <h3><span class="icon icon-red">3</span> Compliance check <span class="badge badge-red">Admin</span></h3>
+      <ul class="checklist">
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Review all marketing materials one final time for CMS compliance</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Confirm SOA (Scope of Appointment) process is ready for all appointments</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Verify enrollment submission process with each carrier</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PHASE 5 -->
+  <div class="phase" id="phase-4">
+    <div class="phase-header p5">
+      <h2>Phase 5 — AEP is Live (Oct 15 – Dec 7)</h2>
+      <p>Execute &amp; follow through — Stay organized, stay compliant, close enrollments</p>
+    </div>
+
+    <div class="section">
+      <h3><span class="icon icon-teal">1</span> Work your appointments daily <span class="badge badge-teal">Retention</span></h3>
+      <ul class="checklist">
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Conduct APRs with existing clients — review their current plan, needs, and any changes</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Present plan options clearly — never steer, always educate and let the client choose</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Submit enrollments promptly — confirm receipt with carrier</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Document every appointment: SOA, notes, and outcome in your CRM</span></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3><span class="icon icon-teal">2</span> Keep new client pipeline moving <span class="badge badge-teal">New Clients</span></h3>
+      <ul class="checklist">
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Follow up with every lead within 24–48 hours of first contact</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Ask every new enrollee for at least one referral before they leave</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Track your enrollment numbers weekly — adjust effort if behind pace</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Continue social media posts and community visibility throughout AEP</span></li>
+      </ul>
+      <div class="tip">Don't stop prospecting mid-AEP. New leads take time to close — the ones you start with in week 3 may not enroll until week 6.</div>
+    </div>
+
+    <div class="section">
+      <h3><span class="icon icon-teal">3</span> Wrap up strong <span class="badge badge-teal">Admin</span></h3>
+      <ul class="checklist">
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Set a final push deadline — contact all open leads by Dec 1 to allow time to enroll</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Verify all submitted enrollments show active with carriers before Dec 7</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Send a thank-you note or message to every client you helped this AEP</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span>Note any clients who were unreachable — follow up in OEP (Jan 1–Mar 31)</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="nav-btn" id="prev-btn" onclick="changePhase(-1)" disabled>&#8592; Previous Phase</button>
+    <button class="nav-btn primary" id="next-btn" onclick="changePhase(1)">Next Phase &#8594;</button>
+  </div>
+
+  <div class="footer">Plan AEP Strategy &mdash; Medicare Agent Guide &mdash; AEP Oct 15 &ndash; Dec 7</div>
+</div>
+
+<script>
+  let current = 0;
+  const total = 5;
+
+  function showPhase(n) {
+    document.querySelectorAll('.phase').forEach((p, i) => p.classList.toggle('active', i === n));
+    document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === n));
+    document.getElementById('prog').style.width = ((n + 1) / total * 100) + '%';
+    document.getElementById('prog-label').textContent = 'Phase ' + (n + 1) + ' of ' + total;
+    document.getElementById('prev-btn').disabled = n === 0;
+    document.getElementById('next-btn').disabled = n === total - 1;
+    current = n;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function changePhase(dir) {
+    showPhase(Math.max(0, Math.min(total - 1, current + dir)));
+  }
+
+  function toggleCheck(cb) {
+    cb.parentElement.classList.toggle('checked', cb.checked);
+  }
+</script>
+</body>
+</html>
